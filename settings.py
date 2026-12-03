@@ -1,20 +1,11 @@
 import random
 import pygame
 
-# Sprite Groups
-# dinos = pygame.sprite.Group()
-# enemies = pygame.sprite.Group()
-# mushrooms = pygame.sprite.Group()
-
 # Global Variables
-#old 1056,800
 size = WIDTH, HEIGHT = 1120,864
 TS = 32
 dino_size = D_WIDTH, D_HEIGHT = TS, TS
 TITLE = 'DINO MAZE'
-# SCORE = 0
-# SCOREP2 = 0
-# bounds = []
 minutes = 5
 seconds = 0
 milliseconds = 0
@@ -38,14 +29,11 @@ background_rect = background.get_rect(topleft=(0,0))
 pygame.mixer.init()
 pygame.mixer.music.load('music_and_sounds/intro.wav')
 pygame.mixer.music.set_volume(0.05)
-#0.5
-pygame.mixer.music.play(-1)
-#-1
+pygame.mixer.music.play(-1)  # loop forever
 
 ########################################### Game Sound FX
 collect = pygame.mixer.Sound('music_and_sounds/collect.wav')
 collect.set_volume(0.02)
-#0.2 all
 
 enemyCollect = pygame.mixer.Sound('music_and_sounds/enemycollect.wav')
 enemyCollect.set_volume(0.02)
@@ -55,7 +43,6 @@ button.set_volume(0.02)
 
 walk = pygame.mixer.Sound('music_and_sounds/jump.wav')
 walk.set_volume(0.05)
-#0.05
 
 gamewin = pygame.mixer.Sound('music_and_sounds/gamewin.wav')
 gamewin.set_volume(0.02)
@@ -90,7 +77,6 @@ winnerp_rect = winnerp.get_rect(center=(WIDTH//2, HEIGHT//2))
 ###########################################  Game Intro Page Images
 menutitle = pygame.image.load('sprites/dinomaze.png')
 menutitle_rect = menutitle.get_rect(midtop=(WIDTH//2, TS*6))
-# menutitle = pygame.transform.scale(menutitle, (WIDTH, HEIGHT))
 
 pressSB = pygame.image.load('sprites/pressSB.png')
 pressSB_rect = pressSB.get_rect(center=(WIDTH//2, TS*15))
@@ -112,10 +98,6 @@ arrows_rect = arrows.get_rect(midright=(WIDTH//2, HEIGHT//2+TS*4))
 wasd = pygame.image.load('sprites/keys/wasd.png')
 wasd = pygame.transform.scale(wasd, (225, 150))
 wasd_rect = wasd.get_rect(midleft=(WIDTH//2, HEIGHT//2+TS*4))
-
-# enterkey = pygame.image.load('sprites/keys/enter.png')
-# enterkey = pygame.transform.scale(enterkey, (250, 200))
-# enterkey_rect = enterkey.get_rect(topleft=(WIDTH//2+TS*4, TS*16))
 
 startenter = pygame.image.load('sprites/keys/enterStart.png')
 startenter_rect = startenter.get_rect(center=(WIDTH//2, HEIGHT//2+(TS*10)))
@@ -159,7 +141,7 @@ def createMaze(maze):
 
 #Helper function recursion
 def createMazeHelper(maze, r, c):
-    # 0 is North, 1 is East, 2 is South, 3 is West
+    # 0 is North (up), 1 is East (right), 2 is South (down), 3 is West (left)
     dirs = [0, 1, 2, 3]
     random.shuffle(dirs)
     for dir in dirs:
@@ -180,16 +162,9 @@ def createMazeHelper(maze, r, c):
                 maze[(r+next_r)//2][(c+next_c)//2] = " "
                 createMazeHelper(maze, next_r, next_c)
 
-def printMaze(maze):
-    for row in range(0, len(maze)):
-        print(maze[row])
-
 #function that randomizes the maze exit location and makes sure there is no wall or mushroom next to exit 
 def finalizeMaze(source_maze):
-    rad = random.randint(0, (len(source_maze)- 2)) # row between 0 -> 23
-    # print("random row", rad)
-    # print("len of cols = ", len(source_maze[rad])-1)
-    # print(source_maze[rad][len(source_maze[rad])-2])
+    rad = random.randint(0, (len(source_maze)- 2))
     if source_maze[rad][len(source_maze[rad])-2] == "B" or source_maze[rad][len(source_maze[rad])-2] == "M":
         if source_maze[1][len(source_maze[1])-2] == "B" or source_maze[1][len(source_maze[1])-2] == "M":
             finalizeMaze(source_maze)
@@ -225,12 +200,9 @@ def findPlayer(row, col, maze, p_row, p_col):
         if maze[op[0]][op[1]] == "B" or maze[op[0]][op[1]] == "F":
             pass  # Do nothing if there is a Wall or Final Mushroom
         elif op[0] == p_row and op[1]== p_col:
-            # print("row, col, path", op)
             return op[2]
         else:
             north = (op[0] - 1, op[1], op[2] + "0")
-            # print(visited)
-            # print(north)
             if visited[north[0]][north[1]] == 0:
                 options.append(north)
 
@@ -245,8 +217,6 @@ def findPlayer(row, col, maze, p_row, p_col):
             west = (op[0], op[1] - 1, op[2] + "3")
             if visited[west[0]][west[1]] == 0:
                 options.append(west)
-    # print(options)
-    # print("no other mushrooms found")/
     return('')
 
 
@@ -263,12 +233,9 @@ def findMushroom(row, col, maze):
         if maze[op[0]][op[1]] == "B" or maze[op[0]][op[1]] == "F":
             pass #Do nothing if there is a Wall or Final Mushroom
         elif maze[op[0]][op[1]] == "M":
-            # print("row, col, path", op)
             return op[2]
         else:
             north = (op[0] - 1, op[1], op[2] + "0")
-            # print(visited)
-            # print(north)
             if visited[north[0]][north[1]] == 0:
                 options.append(north)
 
@@ -283,102 +250,4 @@ def findMushroom(row, col, maze):
             west = (op[0], op[1] - 1, op[2] + "3")
             if visited[west[0]][west[1]] == 0:
                 options.append(west)            
-    # print(options)
-    # print("no other mushrooms found")
     return('')
-
-# #creating the random maze
-# maze = generateFilledMaze(25, 33)
-# createMaze(maze)
-# maze = finalizeMaze(maze)
-# printMaze(maze)
-
-"""maze = [
-    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-    "B  BBB BB BBBM   B   B         B",
-    "B    B    BBBBB BB B B BBBBBBB B",
-    "BBBB B B  B   B BB B B   B M B B",
-    "B      B    B B  B B B B   B   B",
-    "B B BB B  BBBBBB   B B BBBBBBB B",
-    "B B  B BB    B BBBBB B         B",
-    "BBB  BBBBBBB B       B   BBB   B",
-    "B BB     B     BB  BBB  BBBBB  B",
-    "B    BB BB  BBBBB       B  MB  B",
-    "B   BB   BB    BB BBBB BBABBBBBB",
-    "B  BB     BB   B  B  B BB B  B B",
-    "BMBB  B B  BB  B  B  B    BB B B",
-    "BBB         BB B     B BB  B  MB",
-    "BB  B  B  B  B B  B  B BB  B BBB",
-    "BBB         BB B BB  BBBBBBB   B",
-    "B BBB BBBBBBB  B B  BB         B",
-    "B   B     B    B B  B     BBBBBB",
-    "B B B     B BB B BB BBBABBB    B",
-    "B B B     B BB B  B       B BB B",
-    "B B BB   BB BB B  B    BB B MB B",
-    "B B  B BBB  BB B  BBB BB  BBBB B",
-    "BMBB   BM   BB         B       F",
-    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
-]"""
-########################################### Unused labels
-#old size HEIGHT, WIDTH = 1024, 768
-
-##### Game Over
-# GO = 'GAMEOVER'
-# GO = pygame.font.SysFont('impact', 100)
-# GOsurf = GO.render(GO, True, red)
-# GO_rect = GOsurf.get_rect(midbottom=(WIDTH//2, HEIGHT//2))
-# screen.blit(GOsurf, GO_rect)
-
-##### Winner
-# WIN = 'YOU WIN!'
-# Win = pygame.font.SysFont('impact', 100)
-# Wsurf = Win.render(WIN, True, green)
-# Win_rect = Wsurf.get_rect(midbottom=(WIDTH//2, HEIGHT//2))
-# screen.blit(Wsurf, Win_rect)
-
-#### Instruction Page
-# START = 'DINO MAZE'
-# Start = pygame.font.SysFont('impact', 120)
-# Ssurf = Start.render(START, True, blue)
-# Srect_rect = Ssurf.get_rect(center = (WIDTH//2, HEIGHT//2))
-# screen.blit(Ssurf, Srect_rect)
-
-# SPACE = 'PRESS SPACEBAR TO CONTINUE'
-# Start = pygame.font.SysFont('impact', 40)
-# Ssurf = Start.render(SPACE, True, blue)
-# Srect_rect = Ssurf.get_rect(center = (WIDTH//2, HEIGHT//2+192))
-# screen.blit(Ssurf, Srect_rect)
-
-########################################### Unused Functions
-# To help draw on screen
-# screen = pygame.display.set_mode((size))
-# TILESIZE = 32
-# GRIDWIDTH = WIDTH / TILESIZE
-# GRIDHEIGHT = HEIGHT / TILESIZE
-# lightgrey = pygame.Color(100, 100, 100)
-# darkgrey = pygame.Color(40, 40, 40)
-# def draw_grid():
-#     for x in range(0, WIDTH, TILESIZE):
-#         pygame.draw.line(screen, black, (x, 0), (x, HEIGHT))
-#     for y in range(0, HEIGHT, TILESIZE):
-#         pygame.draw.line(screen, black, (0, y), (WIDTH, y))
-
-########################################### Trying to make an easter egg (unsuccessful)
-# def credits(credit):
-#     while credit:
-#         for event in pygame.event.get():
-#             if event.type == pygame.KEYDOWN:
-#                 if event.key == pygame.K_ESCAPE:
-#                     credit = False
-#                     pygame.quit()
-#             if event.type == pygame.QUIT:
-#                 credit = False
-#                 pygame.quit()
-
-#     screen.fill(black)
-#     cassandra = pygame.image.load('sprites/cassandra.png')
-#     cassandra_rect = cassandra.get_rect(center=(WIDTH//2, HEIGHT//2))
-#     screen.blit(cassandra, cassandra_rect)
-#     pygame.display.flip()
-#     time.sleep(5)
-#     pygame.quit()
