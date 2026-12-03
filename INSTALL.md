@@ -1,123 +1,82 @@
 # Installation
 
-__Computer Minimum Requirements:__
+## Requirements
 
-+ OS: Linux - Tuffix (Windows and MacOS will also work)
-+ Window Resolution __1024 x 768__
-+ CPU: Any
-+ RAM: Any
-+ GPU: Any
-+ HDD: 20MB
++ OS: Windows, macOS or Linux
++ Python 3.8 to 3.13 (tested on Python 3.12)
++ pygame 2.6 (installed in the steps below)
++ A screen that fits a __1120 x 864__ window
++ About 20 MB of disk space
 
-__In order to run DINO MAZE on a machine, the user will need to complete the following steps:__
+## 1. Check that Python is installed
 
-1. Check to make sure you have Python3 installed. Open a terminal window and type the following:
+Open a terminal (PowerShell on Windows) and run:
 
-    ```shell
-    which python3
-    ```
+```shell
+python --version
+```
 
-    If you see a location success, you have Python3 installed.
+On macOS and Linux, use `python3` instead of `python` here and in the steps below.
 
-2. Check to make sure you have the right version installed. In the same window type the following:
+If you see `Python 3.8` or newer (up to 3.13), you're ready. If not, download Python from [python.org](https://www.python.org/downloads/). On Windows, tick __"Add python.exe to PATH"__ in the installer.
 
-    ```shell
-    python3 --version
-    ```
+## 2. Get the game
 
-    If you see version 3.7.5 or 3.7.7 success, you have the right version installed.
+Clone the repository:
 
-    ![Terminal to check for Python3](/screenshots/tuffix/1check_for_python3.png)
+```shell
+git clone https://github.com/ckobayashi714/DinoMaze.git
+cd DinoMaze
+```
 
-    If you don't have python3 installed or have the incorrect version you can install or update by following the steps on this link: [Install or Update Python3](https://www.itsupportwale.com/blog/how-to-upgrade-to-python-3-7-on-ubuntu-18-10/)
+Or, on the GitHub page, click __Code__ > __Download ZIP__, extract it, and open a terminal in the extracted `DinoMaze` folder.
 
-3. Once you have the correct Python3 version installed, we can now check for a __Virtual Environment__
+## 3. Create a virtual environment and install pygame
 
-4. Check to make sure you have Virtualenv installed. Open a terminal window and type the following:
+A virtual environment keeps pygame inside this project instead of installing it for your whole computer.
 
-    ```shell
-    which virtualenv
-    ```
+__Windows (PowerShell):__
 
-    If you see a location success, you have virtualenv installed.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-5. Check to make sure you have the right version installed. In the same window type the following:
+If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then try again.
 
-    ```shell
-    virtualenv --version
-    ```
+__macOS / Linux:__
 
-    If you see version 15.1.0 or above success, you have the right version.
+```shell
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-    ![Terminal to check for Virtual Environment](/screenshots/tuffix/2check_for_virtualenv.png)
+When the environment is active, your prompt starts with `(.venv)`.
 
-    If you don't have virtualenv installed or have an outdated version you can install or update by typing the following in a terminal window:
+## 4. Run the game
 
-    ```shell
-    pip install virtualenv (to install)
-    pip install virtualenv --upgrade (to update)
-    ```
+From the `DinoMaze` folder, with the environment active:
 
-6. Now we can create a virtual environment. To create a new virtual environment, navigate to the desktop. In a terminal window type the following:
+```shell
+python game.py
+```
 
-    ```shell
-    cd Desktop/
-    ```
+Run it from inside the `DinoMaze` folder: the game loads its images and sounds from paths relative to that folder.
 
-    You are now working on the Desktop
+If you see the __DINO MAZE__ title screen and hear music, the installation worked. Have fun!
 
-7. Let's create a new virtual environment for Python3. In the terminal window type:
+## Playing again later
 
-    ```shell
-    virtualenv --python=/usr/bin/python3 env && source env/bin/activate && pip install pygame==2.0.0dev6
-    ```
+You only need to install once. Next time, open a terminal in the `DinoMaze` folder, activate the environment (step 3, second line) and run `python game.py`.
 
-    ![Terminal to create Virtual Environment](/screenshots/tuffix/3create_virtualenv.png)
+## Using VS Code
 
-    If you see this prompt, you have successfully created and activated a virtual environment for Python3 with Pygame version 2.0.0dev6.
+The repository includes `.vscode/settings.json`, which points VS Code at the `.venv` interpreter on Windows. On macOS or Linux, or if VS Code picks a different Python, open the command palette and run __Python: Select Interpreter__, then choose the one in `.venv`.
 
-8. Go to the top of the main repository page, navigate to the Clone section and click on "Download ZIP".
+## Troubleshooting
 
-    ![Download Repo](/screenshots/tuffix/4download_repo.png)
-
-9. After you've downloaded the file, open the zip folder and click on Extract.
-
-    ![Extract Repo](/screenshots/tuffix/5open_repo_zip.png)
-
-10. Extract the folder to the virtual environment folder you created earlier.
-
-    ![Extract to folder](/screenshots/tuffix/6extract_repo.png)
-
-11. Go back to the Desktop and open the env folder to see its contents. You should see the following:
-
-    ![Env Folder](/screenshots/tuffix/7env_folder.png)
-
-12. Open a new terminal and active the environment by typing the following:
-
-    ```shell
-    cd Desktop/
-    source env/bin/activate
-    ```
-
-    ![Activate Environment](/screenshots/tuffix/8activate_vlen.png)
-
-    If you see (env) on the left, success you have activated the environment.
-
-13. In the same terminal window, navigate to the game folder by typing the following:
-
-    ```shell
-    cd env/
-    cd cpsc-386-project-ckobayashi714-master/
-    ```
-
-    ![Go to Game](/screenshots/tuffix/9navigate_to_repo.png)
-
-14. Now you can finally run the game. In the terminal window type the following:
-
-    ```shell
-    python3 game.py
-    ```
-
-    ![Run the Game](/screenshots/tuffix/10root_run_game.png)
-
-    If you see the game title page DINO MAZE and hear music, you have successfully installed the game on your machine. Have fun!
++ __`No module named pygame`__: the virtual environment isn't active, or pygame wasn't installed into it. Activate it (step 3) and run `pip install -r requirements.txt` again.
++ __`FileNotFoundError` for an image or sound__: you started the game from another folder. `cd` into `DinoMaze` first.
++ __pip tries to build pygame from source and fails__: your Python is newer than the pygame release supports. Install Python 3.12 or 3.13 and create the virtual environment with it.
