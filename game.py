@@ -1,3 +1,4 @@
+import sys
 import pygame
 import time
 from settings import *
@@ -6,6 +7,11 @@ from settings import *
 pygame.init()
 screen = pygame.display.set_mode((size))
 pygame.display.set_caption(TITLE)
+
+# Close the window and exit the program cleanly
+def quitGame():
+    pygame.quit()
+    sys.exit()
 
 def clearSprites():
     dinos.clear(screen, background)
@@ -144,7 +150,7 @@ def showScoreP2(first=1):
 # function to show the countdown timer during the game
 def timer():
     Timer = pygame.font.SysFont('roboto', 50)
-    Tsurf = Timer.render("TIMER {}:{}".format(minutes, seconds), True, red)
+    Tsurf = Timer.render("TIMER {}:{:02d}".format(minutes, seconds), True, red)
     Timer_rect = Tsurf.get_rect(topleft=(HEIGHT+(TS*2), 0))
     screen.blit(Tsurf, Timer_rect)
 
@@ -204,12 +210,10 @@ def instructions():
 
                 if event.key == pygame.K_ESCAPE:
                     instruct = False
-                    time.sleep(1)
-                    pygame.quit()
+                    quitGame()
 
             if event.type == pygame.QUIT:
-                instruct = False
-                pygame.quit()
+                quitGame()
 
         #PNG imgs on instruction screen
         screen.fill(black)  
@@ -236,11 +240,9 @@ def game_intro():
                     instructions()
                 if event.key == pygame.K_ESCAPE:
                     intro = False
-                    time.sleep(1)
-                    pygame.quit()
+                    quitGame()
             if event.type == pygame.QUIT:
-                intro = False
-                pygame.quit()
+                quitGame()
 
         #PNG imgs on game intro screen
         screen.fill(black)
@@ -301,7 +303,7 @@ def gameloop(ran):
             # printMaze(maze)
             if path == '':
                 path = findPlayer(playerPC.row, playerPC.col, maze, player.row, player.col)
-            der = int(path[0])
+            der = int(path[0]) if path else -1
             
             # print(der, playerPC.row, playerPC.col)
             if der == 0: #down
@@ -359,7 +361,7 @@ def gameloop(ran):
                     player.move(0, 1)
 
                 if event.key == pygame.K_ESCAPE:
-                    pygame.event.post(pygame.event.Event(pygame.quit()))    
+                    return True
             
             # Will remove/clear mushrooms from the board. Collect and increase score    
             if maze[player.row][player.col] == "M":
@@ -376,7 +378,7 @@ def gameloop(ran):
                 winner()
                 clearSprites()
                 
-            if player.rect.colliderect(final_mushroom) and SCORE < SCOREP2:
+            if player.rect.colliderect(final_mushroom) and SCORE <= SCOREP2:
                 running = False
                 gameOver()
                 clearSprites()
@@ -418,6 +420,7 @@ while quitting == False:
     ran = 50
     SCORE = 0
     SCOREP2 = 0
+    minutes, seconds, milliseconds = 5, 0, 0
     
     # creates the maze
     # Parse the maze. B = wall, F = exit, M = mushrooms
