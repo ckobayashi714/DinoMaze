@@ -1,5 +1,14 @@
+import os
 import random
 import pygame
+
+# Folder this file lives in, so assets load no matter where the game is started from.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def asset(path):
+    """Return the absolute path of a file inside the game folder."""
+    return os.path.join(BASE_DIR, *path.split('/'))
 
 # Global Variables
 size = WIDTH, HEIGHT = 1120,864
@@ -21,85 +30,85 @@ purple = pygame.Color(143, 0, 255)
 
 
 ########################################### Background Images
-background = pygame.image.load('sprites/background/backg.png')
+background = pygame.image.load(asset('sprites/background/backg.png'))
 background = pygame.transform.scale(background, (WIDTH, HEIGHT))
 background_rect = background.get_rect(topleft=(0,0))
 
 ########################################### Game Music
 pygame.mixer.init()
-pygame.mixer.music.load('music_and_sounds/intro.wav')
+pygame.mixer.music.load(asset('music_and_sounds/intro.wav'))
 pygame.mixer.music.set_volume(0.05)
 pygame.mixer.music.play(-1)  # loop forever
 
 ########################################### Game Sound FX
-collect = pygame.mixer.Sound('music_and_sounds/collect.wav')
+collect = pygame.mixer.Sound(asset('music_and_sounds/collect.wav'))
 collect.set_volume(0.02)
 
-enemyCollect = pygame.mixer.Sound('music_and_sounds/enemycollect.wav')
+enemyCollect = pygame.mixer.Sound(asset('music_and_sounds/enemycollect.wav'))
 enemyCollect.set_volume(0.02)
 
-button = pygame.mixer.Sound('music_and_sounds/button.wav')
+button = pygame.mixer.Sound(asset('music_and_sounds/button.wav'))
 button.set_volume(0.02)
 
-walk = pygame.mixer.Sound('music_and_sounds/jump.wav')
+walk = pygame.mixer.Sound(asset('music_and_sounds/jump.wav'))
 walk.set_volume(0.05)
 
-gamewin = pygame.mixer.Sound('music_and_sounds/gamewin.wav')
+gamewin = pygame.mixer.Sound(asset('music_and_sounds/gamewin.wav'))
 gamewin.set_volume(0.02)
 
-gameover = pygame.mixer.Sound('music_and_sounds/gameover.wav')
+gameover = pygame.mixer.Sound(asset('music_and_sounds/gameover.wav'))
 gameover.set_volume(0.02)
 
 ########################################### Dino player Sprite
-dinoimg = pygame.image.load('sprites/dino/dino.png')
+dinoimg = pygame.image.load(asset('sprites/dino/dino.png'))
 dinoimg = pygame.transform.scale(dinoimg, (dino_size))
 
 ########################################### Mushroom Sprite
-mush1 = pygame.image.load('sprites/dino/mushroom1.png')
+mush1 = pygame.image.load(asset('sprites/dino/mushroom1.png'))
 mush1 = pygame.transform.scale(mush1, (dino_size))
 
 ########################################### Computer Player Sprite
-enemy = pygame.image.load('sprites/dino/enemy.png')
+enemy = pygame.image.load(asset('sprites/dino/enemy.png'))
 enemy = pygame.transform.scale(enemy, (dino_size))
 
 ########################################### Wall Player Sprite
-block = pygame.image.load('sprites/dino/black.png')
+block = pygame.image.load(asset('sprites/dino/black.png'))
 block = pygame.transform.scale(block, (dino_size))
 
 ###########################################  GameOver function
-lost = pygame.image.load('sprites/GO.png')
+lost = pygame.image.load(asset('sprites/GO.png'))
 lost_rect = lost.get_rect(center=(WIDTH//2, HEIGHT//2))
 
 ###########################################  Winner function
-winnerp = pygame.image.load('sprites/winner.png')
+winnerp = pygame.image.load(asset('sprites/winner.png'))
 winnerp_rect = winnerp.get_rect(center=(WIDTH//2, HEIGHT//2))
 
 ###########################################  Game Intro Page Images
-menutitle = pygame.image.load('sprites/dinomaze.png')
+menutitle = pygame.image.load(asset('sprites/dinomaze.png'))
 menutitle_rect = menutitle.get_rect(midtop=(WIDTH//2, TS*6))
 
-pressSB = pygame.image.load('sprites/pressSB.png')
+pressSB = pygame.image.load(asset('sprites/pressSB.png'))
 pressSB_rect = pressSB.get_rect(center=(WIDTH//2, TS*15))
 
 ########################################## Instruction Page Images 
-instructionspg = pygame.image.load('sprites/gameinst.png')
+instructionspg = pygame.image.load(asset('sprites/gameinst.png'))
 instructionspg_rect = instructionspg.get_rect(midtop=(WIDTH//2, TS))
 
-rules = pygame.image.load('sprites/keys/help.png')
+rules = pygame.image.load(asset('sprites/keys/help.png'))
 rules_rect = rules.get_rect(midtop=(WIDTH//2 , TS*4 + 50))
 
-move = pygame.image.load('sprites/keys/move.png')
+move = pygame.image.load(asset('sprites/keys/move.png'))
 move_rect = move.get_rect(center=(WIDTH//2, HEIGHT//2 - TS))
 
-arrows = pygame.image.load('sprites/keys/arrows.png')
+arrows = pygame.image.load(asset('sprites/keys/arrows.png'))
 arrows = pygame.transform.scale(arrows, (225, 150))
 arrows_rect = arrows.get_rect(midright=(WIDTH//2, HEIGHT//2+TS*4))
 
-wasd = pygame.image.load('sprites/keys/wasd.png')
+wasd = pygame.image.load(asset('sprites/keys/wasd.png'))
 wasd = pygame.transform.scale(wasd, (225, 150))
 wasd_rect = wasd.get_rect(midleft=(WIDTH//2, HEIGHT//2+TS*4))
 
-startenter = pygame.image.load('sprites/keys/enterStart.png')
+startenter = pygame.image.load(asset('sprites/keys/enterStart.png'))
 startenter_rect = startenter.get_rect(center=(WIDTH//2, HEIGHT//2+(TS*10)))
 
 ########################################## Maze for player to beat
