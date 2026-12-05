@@ -3,10 +3,8 @@ import time
 import pygame
 from settings import *
 
-# Initialize Game
-pygame.init()
-screen = pygame.display.set_mode((size))
-pygame.display.set_caption(TITLE)
+# The window (screen) is created in settings.py, before the images load
+
 # Holding a key down repeats the move: first repeat after 200 ms, then every 32 ms
 pygame.key.set_repeat(200, TS)
 

@@ -10,6 +10,13 @@ def asset(path):
     """Return the absolute path of a file inside the game folder."""
     return os.path.join(BASE_DIR, *path.split('/'))
 
+
+def load_image(path, alpha=True):
+    """Load an image and convert it to the window's pixel format so blitting is fast.
+    Use alpha=False for images with no transparent pixels."""
+    img = pygame.image.load(asset(path))
+    return img.convert_alpha() if alpha else img.convert()
+
 # Global Variables
 size = WIDTH, HEIGHT = 1120,864
 TS = 32
@@ -28,9 +35,14 @@ blue = pygame.Color(0, 0, 255)
 green = pygame.Color(0, 255, 0)
 purple = pygame.Color(143, 0, 255)
 
+# Create the window before loading images: convert() needs a display to convert to.
+pygame.init()
+screen = pygame.display.set_mode(size)
+pygame.display.set_caption(TITLE)
+
 
 ########################################### Background Images
-background = pygame.image.load(asset('sprites/background/backg.png'))
+background = load_image('sprites/background/backg.png', alpha=False)
 background = pygame.transform.scale(background, (WIDTH, HEIGHT))
 background_rect = background.get_rect(topleft=(0,0))
 
@@ -60,55 +72,55 @@ gameover = pygame.mixer.Sound(asset('music_and_sounds/gameover.wav'))
 gameover.set_volume(0.02)
 
 ########################################### Dino player Sprite
-dinoimg = pygame.image.load(asset('sprites/dino/dino.png'))
+dinoimg = load_image('sprites/dino/dino.png')
 dinoimg = pygame.transform.scale(dinoimg, (dino_size))
 
 ########################################### Mushroom Sprite
-mush1 = pygame.image.load(asset('sprites/dino/mushroom1.png'))
+mush1 = load_image('sprites/dino/mushroom1.png')
 mush1 = pygame.transform.scale(mush1, (dino_size))
 
 ########################################### Computer Player Sprite
-enemy = pygame.image.load(asset('sprites/dino/enemy.png'))
+enemy = load_image('sprites/dino/enemy.png')
 enemy = pygame.transform.scale(enemy, (dino_size))
 
 ########################################### Wall Player Sprite
-block = pygame.image.load(asset('sprites/dino/black.png'))
+block = load_image('sprites/dino/black.png', alpha=False)
 block = pygame.transform.scale(block, (dino_size))
 
 ###########################################  GameOver function
-lost = pygame.image.load(asset('sprites/GO.png'))
+lost = load_image('sprites/GO.png')
 lost_rect = lost.get_rect(center=(WIDTH//2, HEIGHT//2))
 
 ###########################################  Winner function
-winnerp = pygame.image.load(asset('sprites/winner.png'))
+winnerp = load_image('sprites/winner.png')
 winnerp_rect = winnerp.get_rect(center=(WIDTH//2, HEIGHT//2))
 
 ###########################################  Game Intro Page Images
-menutitle = pygame.image.load(asset('sprites/dinomaze.png'))
+menutitle = load_image('sprites/dinomaze.png')
 menutitle_rect = menutitle.get_rect(midtop=(WIDTH//2, TS*6))
 
-pressSB = pygame.image.load(asset('sprites/pressSB.png'))
+pressSB = load_image('sprites/pressSB.png')
 pressSB_rect = pressSB.get_rect(center=(WIDTH//2, TS*15))
 
 ########################################## Instruction Page Images 
-instructionspg = pygame.image.load(asset('sprites/gameinst.png'))
+instructionspg = load_image('sprites/gameinst.png')
 instructionspg_rect = instructionspg.get_rect(midtop=(WIDTH//2, TS))
 
-rules = pygame.image.load(asset('sprites/keys/help.png'))
+rules = load_image('sprites/keys/help.png')
 rules_rect = rules.get_rect(midtop=(WIDTH//2 , TS*4 + 50))
 
-move = pygame.image.load(asset('sprites/keys/move.png'))
+move = load_image('sprites/keys/move.png')
 move_rect = move.get_rect(center=(WIDTH//2, HEIGHT//2 - TS))
 
-arrows = pygame.image.load(asset('sprites/keys/arrows.png'))
+arrows = load_image('sprites/keys/arrows.png')
 arrows = pygame.transform.scale(arrows, (225, 150))
 arrows_rect = arrows.get_rect(midright=(WIDTH//2, HEIGHT//2+TS*4))
 
-wasd = pygame.image.load(asset('sprites/keys/wasd.png'))
+wasd = load_image('sprites/keys/wasd.png')
 wasd = pygame.transform.scale(wasd, (225, 150))
 wasd_rect = wasd.get_rect(midleft=(WIDTH//2, HEIGHT//2+TS*4))
 
-startenter = pygame.image.load(asset('sprites/keys/enterStart.png'))
+startenter = load_image('sprites/keys/enterStart.png')
 startenter_rect = startenter.get_rect(center=(WIDTH//2, HEIGHT//2+(TS*10)))
 
 ########################################## Maze for player to beat
