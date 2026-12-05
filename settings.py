@@ -1,5 +1,6 @@
 import os
 import random
+from collections import deque
 import pygame
 
 # Folder this file lives in, so assets load no matter where the game is started from.
@@ -207,68 +208,21 @@ def finalizeMaze(source_maze):
     return final_maze
 
 
-# function for Enemy to find the player after collecting last mushroom
-# using Breath First Search BFS
-def findPlayer(row, col, maze, p_row, p_col):
-    visited = [[0] * len(maze[0]) for i in range(len(maze))]
-    options = []
-    initial = (row, col, '')
-    options.append(initial)
-    while(len(options) > 0):
-        op = options[0]
-        visited[op[0]][op[1]] = 1
-        options = options[1:]
-        if maze[op[0]][op[1]] == "B" or maze[op[0]][op[1]] == "F":
-            pass  # Do nothing if there is a Wall or Final Mushroom
-        elif op[0] == p_row and op[1]== p_col:
-            return op[2]
-        else:
-            north = (op[0] - 1, op[1], op[2] + "0")
-            if visited[north[0]][north[1]] == 0:
-                options.append(north)
-
-            east = (op[0], op[1] + 1, op[2] + "1")
-            if visited[east[0]][east[1]] == 0:
-                options.append(east)
-
-            south = (op[0] + 1, op[1], op[2] + "2")
-            if visited[south[0]][south[1]] == 0:
-                options.append(south)
-
-            west = (op[0], op[1] - 1, op[2] + "3")
-            if visited[west[0]][west[1]] == 0:
-                options.append(west)
-    return('')
-
-
-#function for Enemy to find the closest Mushroom using Breath First Search BFS
-def findMushroom(row, col, maze):
-    visited = [[0] * len(maze[0]) for i in range(len(maze))]
-    options = []
-    initial = (row, col, '')
-    options.append(initial)
-    while(len(options) > 0):
-        op = options[0]
-        visited[op[0]][op[1]] = 1
-        options = options[1:]
-        if maze[op[0]][op[1]] == "B" or maze[op[0]][op[1]] == "F":
-            pass #Do nothing if there is a Wall or Final Mushroom
-        elif maze[op[0]][op[1]] == "M":
-            return op[2]
-        else:
-            north = (op[0] - 1, op[1], op[2] + "0")
-            if visited[north[0]][north[1]] == 0:
-                options.append(north)
-
-            east = (op[0], op[1] + 1, op[2] + "1")
-            if visited[east[0]][east[1]] == 0:
-                options.append(east)
-
-            south = (op[0] + 1, op[1], op[2] + "2")
-            if visited[south[0]][south[1]] == 0:
-                options.append(south)
-
-            west = (op[0], op[1] - 1, op[2] + "3")
-            if visited[west[0]][west[1]] == 0:
-                options.append(west)            
-    return('')
+# Breadth-First Search used by the Enemy: finds the shortest route from start to the
+# nearest square where is_target(row, col) is True. Walls ("B") and the exit ("F") are skipped.
+# Returns the moves as a string of directions (0 up, 1 right, 2 down, 3 left),
+# or '' if no target can be reached.
+def bfs(maze, start, is_target):
+    steps = ((-1, 0, "0"), (0, 1, "1"), (1, 0, "2"), (0, -1, "3"))
+    visited = {start}
+    queue = deque([(start[0], start[1], "")])
+    while queue:
+        row, col, path = queue.popleft()
+        if is_target(row, col):
+            return path
+        for d_row, d_col, move in steps:
+            nxt = (row + d_row, col + d_col)
+            if nxt not in visited and maze[nxt[0]][nxt[1]] not in ("B", "F"):
+                visited.add(nxt)  # mark when queued, so no square is queued twice
+                queue.append((nxt[0], nxt[1], path + move))
+    return ""

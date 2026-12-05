@@ -225,9 +225,11 @@ def gameloop(ran):
         playerPC.move_counter += 1
         roll = random.randint(0, playerPC.move_counter)
         if roll > ran:
-            path = findMushroom(playerPC.row, playerPC.col, maze)
+            # head for the nearest mushroom; once they're all gone, chase the player
+            enemy_pos = (playerPC.row, playerPC.col)
+            path = bfs(maze, enemy_pos, lambda r, c: maze[r][c] == "M")
             if path == '':
-                path = findPlayer(playerPC.row, playerPC.col, maze, player.row, player.col)
+                path = bfs(maze, enemy_pos, lambda r, c: (r, c) == (player.row, player.col))
             der = int(path[0]) if path else -1
 
             if der == 0:    # up
